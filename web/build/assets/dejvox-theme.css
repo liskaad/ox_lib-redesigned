@@ -1,0 +1,501 @@
+/*
+    ═══════════════════════════════════════════════════════════════
+    ox_lib - Modern Visual Redesign
+    ═══════════════════════════════════════════════════════════════
+    Redesigned by: Dejvøxツ
+    Version: 3.30.6-redesigned
+
+    A modern, sleek, and professional UI theme with enhanced
+    animations, better colors, and improved user experience.
+    ═══════════════════════════════════════════════════════════════
+*/
+
+/* ===== Color Palette - Modern & Professional ===== */
+:root {
+    /* Primary Colors */
+    --dejvox-primary: #6366f1;
+    --dejvox-primary-dark: #4f46e5;
+    --dejvox-primary-light: #818cf8;
+
+    /* Accent Colors */
+    --dejvox-accent: #ec4899;
+    --dejvox-accent-dark: #db2777;
+    --dejvox-accent-light: #f472b6;
+
+    /* Status Colors - Enhanced */
+    --dejvox-success: #10b981;
+    --dejvox-success-glow: rgba(16, 185, 129, 0.3);
+    --dejvox-error: #ef4444;
+    --dejvox-error-glow: rgba(239, 68, 68, 0.3);
+    --dejvox-warning: #f59e0b;
+    --dejvox-warning-glow: rgba(245, 158, 11, 0.3);
+    --dejvox-info: #3b82f6;
+    --dejvox-info-glow: rgba(59, 130, 246, 0.3);
+
+    /* Background Colors */
+    --dejvox-bg-dark: #0f172a;
+    --dejvox-bg-darker: #020617;
+    --dejvox-bg-light: #1e293b;
+    --dejvox-bg-lighter: #334155;
+
+    /* Text Colors */
+    --dejvox-text-primary: #f8fafc;
+    --dejvox-text-secondary: #cbd5e1;
+    --dejvox-text-muted: #94a3b8;
+
+    /* Border & Shadow */
+    --dejvox-border: rgba(148, 163, 184, 0.1);
+    --dejvox-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    --dejvox-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --dejvox-shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+
+    /* Animations */
+    --dejvox-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --dejvox-transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Enhanced Body Styles ===== */
+html {
+    background: transparent !important;
+}
+
+body {
+    background: transparent !important;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    color: var(--dejvox-text-primary) !important;
+}
+
+#root {
+    position: relative;
+    background: transparent !important;
+}
+
+/* ===== Dejvøxツ Watermark ===== */
+#root::before {
+    content: 'Redesigned by Dejvøxツ';
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(99, 102, 241, 0.5) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 6px 12px;
+    border-radius: 9999px !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    z-index: 9999;
+    pointer-events: none;
+    display: block;
+    width: auto;
+    height: auto;
+    transition: var(--dejvox-transition-fast);
+}
+
+#root:hover::before {
+    background: rgba(99, 102, 241, 0.7) !important;
+}
+
+/* ===== Enhanced Toast Notifications ===== */
+.toast-inform,
+.toast-success,
+.toast-error,
+.toast-warning {
+    border-radius: 12px !important;
+    box-shadow: var(--dejvox-shadow) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 16px 20px !important;
+    font-weight: 500 !important;
+    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Info Toast - Modern Blue */
+.toast-inform {
+    background: linear-gradient(135deg, var(--dejvox-info) 0%, #2563eb 100%) !important;
+    box-shadow: 0 8px 32px var(--dejvox-info-glow) !important;
+}
+
+/* Success Toast - Modern Green */
+.toast-success {
+    background: linear-gradient(135deg, var(--dejvox-success) 0%, #059669 100%) !important;
+    box-shadow: 0 8px 32px var(--dejvox-success-glow) !important;
+}
+
+/* Error Toast - Modern Red */
+.toast-error {
+    background: linear-gradient(135deg, var(--dejvox-error) 0%, #dc2626 100%) !important;
+    box-shadow: 0 8px 32px var(--dejvox-error-glow) !important;
+}
+
+/* Warning Toast - Modern Orange */
+.toast-warning {
+    background: linear-gradient(135deg, var(--dejvox-warning) 0%, #ea580c 100%) !important;
+    box-shadow: 0 8px 32px var(--dejvox-warning-glow) !important;
+}
+
+/* Toast Shine Effect */
+.toast-inform::before,
+.toast-success::before,
+.toast-error::before,
+.toast-warning::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shine 3s infinite;
+}
+
+/* ===== Enhanced Progress Bar ===== */
+@keyframes progress-bar {
+    0% {
+        width: 0%;
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        width: 100%;
+        opacity: 0.8;
+    }
+}
+
+/* Progress Bar Container */
+[class*="progress"] {
+    background: var(--dejvox-bg-light) !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--dejvox-border) !important;
+}
+
+/* Progress Bar Fill */
+[class*="progress"] > div {
+    background: linear-gradient(90deg, var(--dejvox-primary), var(--dejvox-accent)) !important;
+    box-shadow: 0 0 20px var(--dejvox-info-glow) !important;
+    border-radius: 9999px !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Progress Bar Animated Stripes */
+[class*="progress"] > div::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.1) 10px,
+        rgba(255, 255, 255, 0.1) 20px
+    );
+    animation: stripes 1s linear infinite;
+}
+
+/* ===== Enhanced Context Menu ===== */
+[class*="context"],
+[class*="menu"],
+.menu,
+.context-menu {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--dejvox-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--dejvox-shadow-lg) !important;
+    padding: 8px !important;
+    animation: scaleIn 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[class*="context"] > *,
+[class*="menu"] > *,
+.menu > *,
+.context-menu > * {
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    margin: 2px 0 !important;
+    transition: var(--dejvox-transition-fast) !important;
+    color: var(--dejvox-text-primary) !important;
+    cursor: pointer !important;
+}
+
+[class*="context"] > *:hover,
+[class*="menu"] > *:hover,
+.menu > *:hover,
+.context-menu > *:hover {
+    background: var(--dejvox-primary) !important;
+    transform: translateX(4px) !important;
+    box-shadow: var(--dejvox-shadow-sm) !important;
+}
+
+/* ===== Enhanced Input Fields ===== */
+input,
+textarea,
+select {
+    background: var(--dejvox-bg-light) !important;
+    border: 1px solid var(--dejvox-border) !important;
+    border-radius: 8px !important;
+    color: var(--dejvox-text-primary) !important;
+    padding: 10px 14px !important;
+    transition: var(--dejvox-transition) !important;
+    font-family: 'Roboto', sans-serif !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    border-color: var(--dejvox-primary) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+    background: var(--dejvox-bg-lighter) !important;
+}
+
+/* ===== Enhanced Buttons ===== */
+button {
+    background: linear-gradient(135deg, var(--dejvox-primary), var(--dejvox-primary-dark)) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: var(--dejvox-transition) !important;
+    box-shadow: var(--dejvox-shadow-sm) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--dejvox-shadow) !important;
+}
+
+button:active {
+    transform: translateY(0) !important;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ===== Enhanced Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dejvox-bg-dark) !important;
+    border-radius: 5px !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--dejvox-primary), var(--dejvox-accent)) !important;
+    border-radius: 5px !important;
+    border: 2px solid var(--dejvox-bg-dark) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--dejvox-primary-light), var(--dejvox-accent-light)) !important;
+}
+
+/* ===== Modal/Dialog Enhancements ===== */
+[class*="modal"],
+[class*="dialog"],
+.modal,
+.dialog {
+    background: rgba(15, 23, 42, 0.98) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--dejvox-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--dejvox-shadow-lg) !important;
+    padding: 24px !important;
+    animation: fadeInScale 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ===== Animations ===== */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 200%;
+    }
+}
+
+@keyframes stripes {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 40px 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ===== Backdrop Overlay ===== */
+[class*="backdrop"],
+.backdrop {
+    background: rgba(2, 6, 23, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+/* ===== Loading Spinner Enhancement ===== */
+[class*="spinner"],
+[class*="loading"],
+.spinner,
+.loading {
+    border: 3px solid var(--dejvox-bg-light) !important;
+    border-top-color: var(--dejvox-primary) !important;
+    animation: spin 0.8s linear infinite !important;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Card/Panel Enhancements ===== */
+[class*="card"],
+[class*="panel"],
+.card,
+.panel {
+    background: rgba(30, 41, 59, 0.6) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--dejvox-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--dejvox-shadow-sm) !important;
+    transition: var(--dejvox-transition) !important;
+}
+
+[class*="card"]:hover,
+[class*="panel"]:hover,
+.card:hover,
+.panel:hover {
+    box-shadow: var(--dejvox-shadow) !important;
+    border-color: var(--dejvox-primary) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ===== Typography Enhancements ===== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dejvox-text-primary) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+}
+
+p {
+    color: var(--dejvox-text-secondary) !important;
+    line-height: 1.6 !important;
+}
+
+/* ===== Badge/Tag Enhancements ===== */
+[class*="badge"],
+[class*="tag"],
+.badge,
+.tag {
+    background: var(--dejvox-primary) !important;
+    color: white !important;
+    padding: 4px 12px !important;
+    border-radius: 9999px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* ===== Tooltip Enhancements ===== */
+[class*="tooltip"],
+.tooltip {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--dejvox-border) !important;
+    border-radius: 6px !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    box-shadow: var(--dejvox-shadow) !important;
+    animation: fadeInScale 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ===== Accessibility - Focus Indicators ===== */
+*:focus-visible {
+    outline: 2px solid var(--dejvox-primary) !important;
+    outline-offset: 2px !important;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+    #root::before {
+        font-size: 9px;
+        padding: 4px 8px;
+        bottom: 8px;
+        right: 8px;
+    }
+}
