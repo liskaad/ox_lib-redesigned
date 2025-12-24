@@ -3,7 +3,7 @@
     ox_lib - Enhanced FiveM Library
     ═══════════════════════════════════════════════════════════════
     Original Author: Overextended
-    Redesigned by: Dejvøxツ
+    Redesigned by: DJV SCRIPTS|Dejvøxツ
 
     A comprehensive library of shared functions and utilities
     for FiveM and RedM resources with enhanced performance,
